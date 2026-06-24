@@ -1,0 +1,12 @@
+const jwt = require('jsonwebtoken');
+
+async function verifyToken(req , res , next ) {
+    const toekn = req.cookies.token ;
+
+    if ( !token ) {
+        return res.status(401).json({ message : 'Unauthorized' }) ;
+    }
+
+    //getting a data send 
+    const decoded 
+}

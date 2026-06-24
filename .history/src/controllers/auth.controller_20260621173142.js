@@ -1,0 +1,16 @@
+const bcrypt = require('bcrypt');
+const User = require('../models/user.model');
+const jwt = require('jsonwebtoken');
+
+//register a new user/**async function registerController ( req , res ) {
+    const { username , email , password } = req.body ;
+
+    try {
+        //check if user already exists
+        const existingUser = await.User.findOne({email}) ;
+
+        if ( existingUser ) {
+            return res.status(400).json({ message : 'User already exists' }) ;
+        }
+    }
+}
