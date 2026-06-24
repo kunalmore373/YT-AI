@@ -1,0 +1,36 @@
+main{
+    min-height : 100vh ;
+    width : 100% ;
+    display : flex ;
+    justify-content : center ;
+    align-items : center ;
+}
+
+.login-form{
+    width : 200px ;
+    padding : 20px ;
+    border : 1px solid #ccc ;
+    border-radius : 5px ;
+    box-shadow : 0 0 10px rgba(0,0,0,0.1) ;
+}
+
+.input-group{
+    margin-bottom : 15px ;
+}
+
+.input-group label{
+    display : block ;
+    margin-bottom : 5px ;
+    font-weight : bold ;
+    border-bottom : 1px solid #ccc ;
+    border-radius : 3px ;
+}
+
+.input-group input{
+    width : 100% ;
+    padding : 8px ;
+    border : 1px solid #ccc ;
+    border-radius : 3px ;
+}
+
+.
