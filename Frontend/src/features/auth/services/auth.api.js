@@ -1,9 +1,11 @@
 import axios from 'axios';
 
+const baseUrl = "http://localhost:3000";
+
 export async function register(username, email, password) {
 
     try {
-        const response = await axios.post("https://localhost:3000/api/auth/register", {
+        const response = await axios.post(`${baseUrl}/api/auth/register`, {
             username, email, password
         }, {
             withCredentials: true
@@ -19,7 +21,7 @@ export async function register(username, email, password) {
 
 export async function login(email, password) {
     try {
-        const response = await axios.post("https://localhost:3000/api/auth/login", {
+        const response = await axios.post(`${baseUrl}/api/auth/login`, {
             email, password
         }, {
             withCredentials: true
@@ -35,7 +37,7 @@ export async function login(email, password) {
 
 export async function logout() {
     try {
-        const response = await axios.post("https://localhost:3000/api/auth/logout", {}, {
+        const response = await axios.post(`${baseUrl}/api/auth/logout`, {}, {
             withCredentials: true
         });
 
@@ -49,7 +51,7 @@ export async function logout() {
 
 export async function getCurrentUser() {
     try {
-        const response = await axios.get("https://localhost:3000/api/auth/current-user", {
+        const response = await axios.get(`${baseUrl}/api/auth/current-user`, {
             withCredentials: true
         });
 

@@ -1,13 +1,29 @@
 import React from 'react'
+import { useState } from 'react'
 import {useNavigate , Link} from 'react-router'
 import '../css/login.css'
+import { useAuth } from '../hooks/useAuth'
 
-const register = () => {
+const Register = () => {
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Handle registration logic here
-  }
+    const navigate = useNavigate();
+    const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+
+
+    const { loading, handleRegister } = useAuth();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        await handleRegister({ username, email, password });
+        navigate("/");
+    
+    }
+
+    if (loading) {
+        return (<main><h1>Loading...</h1></main>)
+    }
 
   return (
     <main>
@@ -16,15 +32,21 @@ const register = () => {
             <form className="login-form" onSubmit={handleSubmit}>
                 <div className="input-group">
                     <label htmlFor="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="Enter email address" required />
+                    <input 
+                    onChange={(e) => setEmail(e.target.value)}
+                    type="email" id="email" name="email" placeholder="Enter email address" required />
                 </div>
                 <div className="input-group">
                     <label htmlFor="username">Username</label>
-                    <input type="text" id="username" name="username" placeholder="Enter username" required />
+                    <input 
+                    onChange={(e) => setUsername(e.target.value)}
+                    type="text" id="username" name="username" placeholder="Enter username" required />
                 </div>
                 <div className="input-group">
                     <label htmlFor="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter password" required />
+                    <input 
+                    onChange={(e) => setPassword(e.target.value)}
+                    type="password" id="password" name="password" placeholder="Enter password" required />
                 </div>
                 <button className='login-button' type="submit">Register</button>
             </form>
@@ -35,4 +57,4 @@ const register = () => {
   )
 }
 
-export default register
+export default Register
