@@ -32,13 +32,8 @@ authRouter.post ( '/logout' , authController.logoutController ) ;
  * @description Get user profile
  * @access Private
  */
-authRouter.get('/get-me', authMiddleware.authUser, authController.getMeController);
 
-/**
- * @route GET /api/auth/current-user
- * @description Get user profile (alias for compatibility)
- * @access Private
- */
-authRouter.get('/current-user', authMiddleware.authUser, authController.getMeController);
+authRouter.get ( '/get-me' , authMiddleware.authUser , authController.getMeController ) ;
+
 
 module.exports = authRouter;
