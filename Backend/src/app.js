@@ -3,6 +3,7 @@ const app = express();
 const authRoutes = require('./routes/auth.routes');
 const cookieParser = require('cookie-parser') ;
 const cors = require('cors') ;
+const interviewRoutes = require('./routes/interview.routes') ;
 
 // Middleware
 app.use(cors({
@@ -20,5 +21,6 @@ app.use(cookieParser());
 
 //Routes
 app.use ('/api/auth', authRoutes);
+app.use ('/api/interview', interviewRoutes) ;
 
 module.exports = app;
