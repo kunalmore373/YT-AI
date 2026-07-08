@@ -13,7 +13,7 @@ async function generateInterviewReportController(req, res) {
             resumeData: resumeData ? resumeData.text : null, 
             jobDescription });
        
-            const interviewReport = await interviewReportModel.create({
+            const interviewReport = await InterviewReportModel.create({
                 jobDescription: jobDescription,
                 resume: resumeData ? resumeData.text : null,
                 selfDescription: selfDescription,

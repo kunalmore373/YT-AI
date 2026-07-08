@@ -1,13 +1,24 @@
-const { GoogleGenAI } = require("@google/genai");
+const OpenAI = require("openai");
 const dotenv = require("dotenv");
-const {z} = require ("zod") ;
-const {zodToJsonSchema} = require("zod-to-json-schema");
+const { z } = require("zod");
 
 dotenv.config();
 
-const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
-const ai = new GoogleGenAI({ apiKey });
+let openaiClient = null;
 
+function getOpenAIClient() {
+    const apiKey = process.env.OPENAI_API_KEY;
+
+    if (!apiKey || apiKey.includes("your_openai")) {
+        throw new Error("OPENAI_API_KEY is not configured. Add a real key to Backend/.env");
+    }
+
+    if (!openaiClient) {
+        openaiClient = new OpenAI({ apiKey });
+    }
+
+    return openaiClient;
+}
 
 const interviewReportSchema = z.object({
     matchScore: z.number().min(0).max(100).describe("The match score between the candidate's profile and the job description, expressed as a percentage."),
@@ -60,16 +71,38 @@ async function generateInterviewReport ({ selfDescription, resumeData , jobDescr
             Ensure all responses are thorough, specific, and actionable.
             `;
 
-        const response = await ai.models.generateContent({
-            model: "gemini-3.5-flash",
-            contents: [prompt],
-            generationConfig: {
-                responseMimeType: "application/json",
-                responseSchema: zodToJsonSchema(interviewReportSchema),
-            }
-        })
+        const client = getOpenAIClient();
 
-        return (JSON.parse(response.text)) ;
+        const response = await client.chat.completions.create({
+            model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+            messages: [
+                {
+                    role: "system",
+                    content: "You are an expert interview preparation coach. Return valid JSON only."
+                },
+                {
+                    role: "user",
+                    content: prompt
+                }
+            ],
+            temperature: 0.2,
+            response_format: { type: "json_object" }
+        });
+
+        const content = response.choices?.[0]?.message?.content;
+
+        if (!content) {
+            throw new Error("OpenAI returned an empty response");
+        }
+
+        const cleanedContent = content.trim();
+        const match = cleanedContent.match(/```json\s*([\s\S]*?)```/i) || cleanedContent.match(/```([\s\S]*?)```/i);
+        const jsonText = match ? match[1] : cleanedContent;
+
+        const parsed = JSON.parse(jsonText);
+        const validated = interviewReportSchema.parse(parsed);
+
+        return validated;
 
     } catch (error) {
         console.error("Error generating interview report:", error.message);
